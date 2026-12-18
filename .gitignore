@@ -1,5 +1,8 @@
-node_modules
-.next
+node_modules/
+.next/
 .env
-.env.local
-server/uploads
+.env.*
+!.env.example
+!.env.local.example
+server/uploads/
+.DS_Store

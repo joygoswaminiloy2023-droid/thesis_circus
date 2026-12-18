@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { Mail } from 'lucide-react';
 import { FOOTER_LINES, pick } from '@/lib/funFacts';
 import Logo from './Logo';
-import Link from 'next/link';
 
 export const OPEN_FEEDBACK = 'tc:open-feedback';
 
@@ -23,15 +22,10 @@ export default function Footer() {
         <div className="space-y-3 text-sm">
           <p>
             <span className="text-muted">Developed by </span>
-            <span className="hl font-display text-base font-extrabold"><Link href="https://github.com/joygoswami">Joy Goswami Niloy</Link></span>
+            <span className="hl font-display text-base font-extrabold">Joy Goswami Niloy</span>
           </p>
           <p className="text-muted">
-            Tested by <span className="font-bold text-ink"><Link href="https://github.com/mumtahina">Mumtahina Maria</Link></span> 🕵️‍♀️ <br />
-            <span className="font-hand text-lg leading-snug text-ink">If anything feels wrong, it&apos;s Maria&apos;s testing issue. 😌</span>
-          </p>
-
-            <p className="text-muted">
-            Idea By <span className="font-bold text-ink"><Link href="https://github.com/helaluddin">Helal Uddin Patwary</Link></span> 🕵️‍♀️ <br />
+            Tested by <span className="font-bold text-ink">Maria</span> 🕵️‍♀️ <br />
             <span className="font-hand text-lg leading-snug text-ink">If anything feels wrong, it&apos;s Maria&apos;s testing issue. 😌</span>
           </p>
         </div>

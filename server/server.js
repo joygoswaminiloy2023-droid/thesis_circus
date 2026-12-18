@@ -9,7 +9,7 @@ const jwt = require('jsonwebtoken');
 const { Server } = require('socket.io');
 
 for (const k of ['MONGODB_URI', 'DB_NAME', 'JWT_SECRET']) {
-  if (!process.env[k]) { console.error(`Missing ${k} in server/.env`); process.exit(1); }
+  if (!process.env[k]) { console.error(`Missing required environment variable: ${k}`); process.exit(1); }
 }
 
 const { connectDB, col, oid } = require('./db');

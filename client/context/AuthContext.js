@@ -2,12 +2,13 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { io } from 'socket.io-client';
 import toast from 'react-hot-toast';
+import { MessageCircle, Reply, Star, Eye, PartyPopper, Megaphone } from 'lucide-react';
 import { api, API, getToken, setToken } from '@/lib/api';
 
 const Ctx = createContext(null);
 export const useAuth = () => useContext(Ctx);
 
-const ICON = { comment: '💬', reply: '↩️', rating: '⭐', view: '👀', welcome: '🎪', admin: '📣' };
+const ICON = { comment: <MessageCircle size={16} />, reply: <Reply size={16} />, rating: <Star size={16} />, view: <Eye size={16} />, welcome: <PartyPopper size={16} />, admin: <Megaphone size={16} /> };
 const POLL_MS = 20000;
 
 export function AuthProvider({ children }) {
@@ -52,7 +53,7 @@ export function AuthProvider({ children }) {
       seen.current.add(n.id);
       setUnread((u) => u + 1);
       window.dispatchEvent(new CustomEvent('notif:new', { detail: n }));
-      toast(n.message, { icon: ICON[n.type] || '📣', duration: 6000 });
+      toast(n.message, { icon: ICON[n.type] || <Megaphone size={16} />, duration: 6000 });
       try {
         if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
           new Notification('Thesis Circus', { body: n.message, tag: n.id });
@@ -71,11 +72,11 @@ export function AuthProvider({ children }) {
       setUnread(d.unread);
     }).catch(() => {});
 
-    const s = io(API, { auth: { token: getToken() }, reconnection: true, reconnectionDelay: 1000, reconnectionDelayMax: 8000 });
+    const s = API ? io(API, { auth: { token: getToken() }, reconnection: true, reconnectionDelay: 1000, reconnectionDelayMax: 8000 }) : null;
     socketRef.current = s;
-    s.on('notification', announce);
-    s.on('connect', () => { prime.then(poll); }); // also runs after every reconnect, catching anything missed
-    s.on('connect_error', (e) => console.warn('[notifications] socket not connected, falling back to polling:', e.message));
+    s?.on('notification', announce);
+    s?.on('connect', () => { prime.then(poll); }); // also runs after every reconnect, catching anything missed
+    s?.on('connect_error', (e) => console.warn('[notifications] socket not connected, falling back to polling:', e.message));
 
     const timer = setInterval(poll, POLL_MS);
     const onVisible = () => { if (!document.hidden) poll(); };
@@ -85,7 +86,7 @@ export function AuthProvider({ children }) {
       stopped = true;
       clearInterval(timer);
       document.removeEventListener('visibilitychange', onVisible);
-      s.disconnect();
+      s?.disconnect();
     };
   }, [user?.id]);
 

@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 import {
   Bar, BarChart, CartesianGrid, Cell, ComposedChart, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
-import { Ban, Clock, Eye, Folder, MessageSquare, Search, ShieldCheck, Star, Trash2, Undo2, Users } from 'lucide-react';
+import { Heart, Smile, Meh, Frown, Bug, MessageSquare, Ban, Clock, Eye, Folder, Search, ShieldCheck, Star, Trash2, Undo2, Users } from 'lucide-react';
 import { api } from '@/lib/api';
 import { CHART_COLORS } from '@/lib/constants';
 import { fmtDate } from '@/lib/utils';
@@ -43,6 +43,8 @@ function Admin() {
 }
 
 /* ---------------- Feedback submitted by users ---------------- */
+const FEEDBACK_MOOD_ICONS = { love: Heart, nice: Smile, meh: Meh, annoyed: Frown, bug: Bug };
+
 function FeedbackTab() {
   const [items, setItems] = useState(null);
   useEffect(() => { api('/api/admin/feedback').then((d) => setItems(d.items)).catch((e) => { toast.error(e.message); setItems([]); }); }, []);
@@ -53,7 +55,7 @@ function FeedbackTab() {
       {items.map((f) => (
         <div key={f.id} className="card p-4">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-            <span className="text-xl">{f.mood || '💬'}</span>
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-gold/30">{(() => { const MoodIcon = FEEDBACK_MOOD_ICONS[f.mood] || MessageSquare; return <MoodIcon size={17} />; })()}</span>
             <span className="font-bold">{f.name}</span>
             {f.email && <a href={`mailto:${f.email}`} className="text-primary hover:underline">{f.email}</a>}
             <span className="text-xs text-muted">{fmtDate(f.createdAt)} · {f.page || '-'}</span>

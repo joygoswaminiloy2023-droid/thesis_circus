@@ -3,7 +3,7 @@ const { col } = require('../db');
 const { wrap, clean } = require('../utils/helpers');
 const { requireAuth } = require('../middleware/auth');
 
-const MOODS = ['😍', '🙂', '😐', '😡', '🐛'];
+const MOODS = ['love', 'nice', 'meh', 'annoyed', 'bug'];
 
 // Feedback is tied to the authenticated account; identity is never accepted from the browser.
 router.post('/', requireAuth, wrap(async (req, res) => {

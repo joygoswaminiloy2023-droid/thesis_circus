@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import toast from 'react-hot-toast';
-import { MessageSquareHeart, Send } from 'lucide-react';
+import { MessageSquareHeart, Send, Heart, Smile, Meh, Frown, Bug, PartyPopper, LockKeyhole } from 'lucide-react';
 import { api } from '@/lib/api';
 import { useAuth } from '@/context/AuthContext';
 import { confetti } from '@/lib/confetti';
@@ -11,7 +11,7 @@ import Modal from './Modal';
 import Spinner from './Spinner';
 import { OPEN_FEEDBACK } from './Footer';
 
-const MOODS = [['😍', 'Love it'], ['🙂', 'Nice'], ['😐', 'Meh'], ['😡', 'Annoyed'], ['🐛', 'Found a bug']];
+const MOODS = [{ value: 'love', label: 'Love it', Icon: Heart }, { value: 'nice', label: 'Nice', Icon: Smile }, { value: 'meh', label: 'Meh', Icon: Meh }, { value: 'annoyed', label: 'Annoyed', Icon: Frown }, { value: 'bug', label: 'Found a bug', Icon: Bug }];
 
 // Floating button + modal. Feedback is saved in MongoDB and displayed in the admin panel.
 export default function FeedbackButton() {
@@ -20,7 +20,7 @@ export default function FeedbackButton() {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [f, setF] = useState({ mood: '🙂', message: '', website: '' });
+  const [f, setF] = useState({ mood: 'nice', message: '', website: '' });
 
   useEffect(() => {
     const h = () => { setDone(false); setOpen(true); };
@@ -52,23 +52,23 @@ export default function FeedbackButton() {
             {GIFS.celebrate
               // eslint-disable-next-line @next/next/no-img-element
               ? <img src={GIFS.celebrate} alt="" className="mx-auto h-40 rounded-xl border-2 border-ink" />
-              : <p className="text-6xl" aria-hidden="true">🎉</p>}
+              : <PartyPopper size={48} className="mx-auto text-primary" aria-hidden="true" />}
             <p className="mt-3 font-display text-xl font-extrabold">Feedback saved successfully!</p>
             <p className="mt-1 text-sm text-muted">Your feedback is now available in the admin panel. Thanks for helping make Thesis Circus better!</p>
             <button onClick={() => setOpen(false)} className="btn-primary mt-5">Back to the circus</button>
           </div>
         ) : (
           !user ? (
-            <div className="py-5 text-center"><p className="text-4xl">🔐</p><p className="mt-3 font-display text-xl font-extrabold">Sign in to send feedback</p><p className="mt-1 text-sm text-muted">We automatically attach your account name and email. No extra typing.</p><a href="/login" className="btn-primary mt-5">Sign in</a></div>
+            <div className="py-5 text-center"><LockKeyhole size={34} className="mx-auto text-primary" /><p className="mt-3 font-display text-xl font-extrabold">Sign in to send feedback</p><p className="mt-1 text-sm text-muted">We automatically attach your account name and email. No extra typing.</p><a href="/login" className="btn-primary mt-5">Sign in</a></div>
           ) : <form onSubmit={send} className="space-y-4">
             <p className="text-sm text-muted">Bugs, ideas, compliments, complaints. Your account details are attached automatically.</p>
             <div className="rounded-2xl border border-line bg-bg/70 px-4 py-3 text-sm"><p className="font-bold">Sending as {user.name}</p><p className="text-muted">{user.email}</p></div>
             <div>
               <span className="label">How are you feeling about the site?</span>
               <div className="flex flex-wrap gap-2">
-                {MOODS.map(([m, l]) => (
-                  <button key={m} type="button" onClick={() => setF((s) => ({ ...s, mood: m }))} aria-pressed={f.mood === m} title={l}
-                    className={`rounded-xl border-2 border-ink px-3 py-1.5 text-xl transition hover:-translate-y-0.5 ${f.mood === m ? 'bg-gold shadow-pop-sm' : 'bg-surface'}`}>{m}</button>
+                {MOODS.map(({ value, label, Icon }) => (
+                  <button key={value} type="button" onClick={() => setF((s) => ({ ...s, mood: value }))} aria-pressed={f.mood === value} title={label} aria-label={label}
+                    className={`rounded-xl border-2 border-ink p-2.5 transition hover:-translate-y-0.5 ${f.mood === value ? 'bg-gold shadow-pop-sm' : 'bg-surface'}`}><Icon size={20} /></button>
                 ))}
               </div>
             </div>

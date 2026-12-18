@@ -1,4 +1,5 @@
-export const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === 'development' ? 'http://localhost:5000' : '');
+export const API = configuredApiUrl.replace(/\/+$/, '');
 
 export const getToken = () => (typeof window === 'undefined' ? null : localStorage.getItem('tc_token'));
 export const setToken = (t) => {
@@ -7,6 +8,7 @@ export const setToken = (t) => {
 };
 
 export async function api(path, { method = 'GET', body, form } = {}) {
+  if (!API) throw new Error('Backend URL is not configured. Set NEXT_PUBLIC_API_URL in Vercel and redeploy the client.');
   const headers = {};
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
