@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Playful-but-polished palette: lilac, warm porcelain, coral and electric violet. */
+:root {
+  --bg: 248 246 255;
+  --surface: 255 255 255;
+  --ink: 40 35 58;
+  --muted: 112 105 132;
+  --line: 225 220 240;
+  --primary: 119 87 232;
+  --red: 235 91 116;
+  --gold: 255 204 116;
+  --teal: 48 174 157;
+  --blue: 87 139 239;
+}
+.dark {
+  --bg: 22 20 34;
+  --surface: 34 30 51;
+  --ink: 246 241 255;
+  --muted: 184 176 204;
+  --line: 65 58 88;
+  --primary: 165 137 255;
+  --red: 255 123 148;
+  --gold: 255 207 126;
+  --teal: 78 210 184;
+  --blue: 125 169 255;
+}
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  min-height: 100vh;
+  background-image: radial-gradient(rgb(var(--primary) / .10) 1px, transparent 1px), radial-gradient(ellipse at 8% 0%, rgb(var(--primary) / .10), transparent 34%), radial-gradient(ellipse at 92% 12%, rgb(var(--gold) / .14), transparent 28%);
+  background-size: 24px 24px, auto, auto;
+  background-attachment: fixed;
+}
+::selection { background: rgb(var(--gold) / .65); color: rgb(40 35 58); }
+:focus-visible { outline: 3px solid rgb(var(--blue)); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-ink/10 px-4 py-2.5 text-sm font-extrabold shadow-pop-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-pop active:translate-y-0 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-primary text-white; }
+  .btn-red { @apply btn bg-red text-white; }
+  .btn-ghost { @apply btn bg-surface text-ink hover:bg-primary/10; }
+  .btn-sm { @apply rounded-xl px-3 py-1.5 text-xs; }
+  .input { @apply w-full rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink placeholder:text-muted/70 transition focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10; }
+  .label { @apply mb-1.5 block text-sm font-extrabold text-ink; }
+  .card { @apply rounded-3xl border border-line bg-surface/95 shadow-pop-sm; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 text-xs font-bold; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .page-title { @apply font-display text-3xl font-extrabold tracking-tight sm:text-4xl; }
+  .sticker { @apply inline-block rounded-xl border border-primary/20 bg-gold px-3 py-1 font-hand text-xl font-bold leading-none text-[#28233a] shadow-pop-sm; }
+  .hl { background: linear-gradient(transparent 58%, rgb(var(--gold) / .75) 58% 92%, transparent 92%); padding: 0 .12em; }
+}
+
+/* Soft motion details add personality without getting in the way. */
+.awning { height: 22px; background: repeating-linear-gradient(90deg, rgb(var(--primary)) 0 36px, rgb(var(--surface)) 36px 72px); opacity: .9; }
+.ticket { position: relative; }
+.ticket-perf { border-top: 1px dashed rgb(var(--ink) / .2); }
+.tape { background: linear-gradient(90deg, rgb(var(--gold) / .95), rgb(var(--red) / .85), rgb(var(--primary) / .9)); padding: 5px 0; }
+.tape-inner { background: rgb(var(--ink)); color: rgb(var(--surface)); }
+.dots { background-image: radial-gradient(rgb(var(--primary) / .22) 2px, transparent 2.5px); background-size: 16px 16px; }
+.stripes { background-image: repeating-linear-gradient(135deg, rgb(var(--primary) / .12) 0 10px, transparent 10px 20px); }
+.prose-plain { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; }
+
+/* Gentle entrance and hover motion. */
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes soft-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+main { animation: rise-in .45s ease-out both; }
+.sticker, .badge { transition: transform .2s ease, box-shadow .2s ease; }
+.sticker:hover, .badge:hover { transform: translateY(-2px) rotate(-1deg); }
